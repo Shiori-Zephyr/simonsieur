@@ -4,6 +4,7 @@ using Dalamud.Game.Command;
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
+using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 
 namespace SimonSieur;
@@ -40,10 +41,11 @@ public sealed class SimonSieurPlugin : IDalamudPlugin
 
         _commandManager.AddHandler("/simonsieur", new CommandInfo(OnCommand)
         {
-            HelpMessage = "Toggle Simon Sieur config window",
+            HelpMessage = "Toggle Si Monsieur config window",
         });
 
         _addonLifecycle.RegisterListener(AddonEvent.PostSetup, "SelectYesno", OnSelectYesnoSetup);
+        _addonLifecycle.RegisterListener(AddonEvent.PreDraw, "ArmouryBoard", OnArmouryBoardPreDraw);
     }
 
     internal void SaveConfiguration()
@@ -92,9 +94,36 @@ public sealed class SimonSieurPlugin : IDalamudPlugin
         addon->FireCallbackInt(0);
     }
 
+    private unsafe void OnArmouryBoardPreDraw(AddonEvent eventType, AddonArgs addonInfo)
+    {
+        if (!Configuration.UndimArmoury)
+            return;
+
+        var addonPtr = addonInfo.Addon;
+        if (addonPtr.IsNull)
+            return;
+
+        var addon = (AddonArmouryBoard*)addonPtr.Address;
+        foreach (var slot in addon->Slots)
+        {
+            var dragDrop = slot.Value;
+            if (dragDrop == null || dragDrop->AtkComponentIcon == null)
+                continue;
+
+            var image = dragDrop->AtkComponentIcon->IconImage;
+            if (image == null)
+                continue;
+
+            image->MultiplyRed = 100;
+            image->MultiplyGreen = 100;
+            image->MultiplyBlue = 100;
+        }
+    }
+
     public void Dispose()
     {
         _addonLifecycle.UnregisterListener(OnSelectYesnoSetup);
+        _addonLifecycle.UnregisterListener(OnArmouryBoardPreDraw);
         _pluginInterface.UiBuilder.Draw -= _windowSystem.Draw;
         _pluginInterface.UiBuilder.OpenConfigUi -= ToggleConfig;
         _pluginInterface.UiBuilder.OpenMainUi -= ToggleConfig;

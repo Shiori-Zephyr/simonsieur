@@ -9,13 +9,13 @@ public class ConfigWindow : Window
     private readonly SimonSieurPlugin _plugin;
 
     public ConfigWindow(SimonSieurPlugin plugin)
-        : base("Simon Sieur", ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoCollapse)
+        : base("Si Monsieur", ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoCollapse)
     {
         _plugin = plugin;
         SizeConstraints = new WindowSizeConstraints
         {
             MinimumSize = new Vector2(250, 0),
-            MaximumSize = new Vector2(400, 200),
+            MaximumSize = new Vector2(500, 300),
         };
     }
 
@@ -29,5 +29,16 @@ public class ConfigWindow : Window
         }
 
         ImGui.TextDisabled("When enabled, every Yes/No dialog is auto-confirmed.");
+
+        ImGui.Separator();
+
+        var undimArmoury = _plugin.Configuration.UndimArmoury;
+        if (ImGui.Checkbox("Never dim Armoury Chest items", ref undimArmoury))
+        {
+            _plugin.Configuration.UndimArmoury = undimArmoury;
+            _plugin.SaveConfiguration();
+        }
+
+        ImGui.TextDisabled("Keeps every Armoury Chest icon at full brightness, including in equip mode.");
     }
 }

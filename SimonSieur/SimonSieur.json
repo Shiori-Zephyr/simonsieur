@@ -1,12 +1,13 @@
 {
-  "Name": "Simon Sieur",
+  "Name": "Si Monsieur",
   "Author": "Shiori Zephyr",
-  "Punchline": "Hold a hotkey to automatically click Yes on any YesNo dialog",
-  "Description": "Minimal forced-yes plugin. Bind a hotkey, hold it down, and every SelectYesno dialog that appears will be confirmed automatically.",
+  "Punchline": "Auto-confirm Yes/No dialogs and keep Armoury Chest items from dimming",
+  "Description": "Minimal forced-yes plugin: every SelectYesno dialog that appears can be confirmed automatically. Also includes an option to stop Armoury Chest items from ever being greyed out.",
   "RepoUrl": "https://github.com/Shiori-Zephyr/simonsieur",
   "Tags": [
     "automation",
     "yes",
-    "confirm"
+    "confirm",
+    "armoury"
   ]
 }
